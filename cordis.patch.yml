@@ -1,0 +1,5 @@
+# dsh-memory plugin rows. Installed as a bundle layer through the
+# `dsh.bundle.patch` manifest field, so `dsh plugin add` activates these rows
+# automatically in the target profile.
+- id: memory
+  name: '@guntur-d/dsh-memory'

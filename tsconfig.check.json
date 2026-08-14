@@ -1,0 +1,552 @@
+{
+  "extends": "../deepseek-harness/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": false,
+    "typeRoots": [
+      "../deepseek-harness/node_modules/@types"
+    ],
+    "paths": {
+      "@deepseek-ai/cordis": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/cordis/src"
+      ],
+      "@deepseek-ai/cosmokit": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/cosmokit/src"
+      ],
+      "@deepseek-ai/schemastery": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/schemastery/src"
+      ],
+      "@deepseek-ai/cordis-plugin-loader": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/loader/src"
+      ],
+      "@deepseek-ai/cordis-plugin-include": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/include/src"
+      ],
+      "@deepseek-ai/cordis-plugin-group": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/group/src"
+      ],
+      "@deepseek-ai/cordis-plugin-timer": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/timer/src"
+      ],
+      "@deepseek-ai/cordis-plugin-hmr": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/hmr/src"
+      ],
+      "@deepseek-ai/cordis-plugin-logger-console": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/vendor/logger-console/src"
+      ],
+      "@deepseek-ai/node-addon-landlock-run": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/native/landlock-run/packages/entry/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-invariants": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/runtime-diagnostics/invariants/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-tool-call-timeout-policy": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/guard/timeout-policy/src"
+      ],
+      "@deepseek-ai/dsh-tool-call-timeout-policy/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/guard/timeout-policy/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-typert-registry": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/registry/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-typert-registry/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/registry/src/client/index.ts"
+      ],
+      "@deepseek-ai/dsh-api-gateway": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/gateway/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-api-gateway/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/gateway/src/client/index.ts"
+      ],
+      "@deepseek-ai/dsh-api-gateway/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/gateway/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-api-gateway/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/gateway/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-typert-protocol": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/protocol/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-typert-protocol/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/protocol/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-typert-loader": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/loader/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-session/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/session/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-typert-registry/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/registry/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-typert-generator": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/typert/generator/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-session/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/session/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-session/surface": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/session/src/surface.ts"
+      ],
+      "@deepseek-ai/dsh-session-projection/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/session-projection/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-tool-todo/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/todo/tool-todo/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-tool-todo/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/todo/tool-todo/src/client.ts"
+      ],
+      "@deepseek-ai/dsh-session-title/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/session-title/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-session-title/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/session-title/src/client.ts"
+      ],
+      "@deepseek-ai/dsh-session-stats/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/session-stats/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-session-stats/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/session-stats/src/client.ts"
+      ],
+      "@deepseek-ai/dsh-plan-mode/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/plan/plan-mode/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-plan-mode/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/plan/plan-mode/src/client.ts"
+      ],
+      "@deepseek-ai/dsh-agent-presets/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/preset/agent-presets/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-pwsh-local": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/shell/pwsh-local/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-tool-pwsh": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/shell/tool-pwsh/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-shell-env": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/shell/shell-env/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-cordis-host-runner": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/cordis-host-runner/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-cordis-host-runner/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/cordis-host-runner/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-goal/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/goal/goal/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-memory": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/memory/memory/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-memory/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/memory/memory/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-memory-tool": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/memory/memory-tool/src/index.ts"
+      ],
+      "@deepseek-ai/dsh-goal/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/goal/goal/src/client.ts"
+      ],
+      "@deepseek-ai/dsh-llm/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/llm/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-llm/brand": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/llm/src/brand.ts"
+      ],
+      "@deepseek-ai/dsh-llm-retry/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/llm-retry/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-workflow/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workflow/workflow/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-tool-workflow/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workflow/tool-workflow/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-llm/message": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/llm/src/message.ts"
+      ],
+      "@deepseek-ai/dsh-commands/brand": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/commands/src/brand.ts"
+      ],
+      "@deepseek-ai/dsh-commands/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/commands/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-jobs/brand": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/jobs/jobs/src/brand.ts"
+      ],
+      "@deepseek-ai/dsh-credentials/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/credentials/credentials/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-settings/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/settings/settings/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-api-remotes/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/remotes/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-api-remotes/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/remotes/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-compaction/checkpoint": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/compaction/compaction/src/checkpoint.ts"
+      ],
+      "@deepseek-ai/dsh-compaction/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/compaction/compaction/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-tools/presentation": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/tools/src/presentation.ts"
+      ],
+      "@deepseek-ai/dsh-tools/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/tools/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-tool-subagent-control/list-agents": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/subagent/tool-subagent-control/src/list-agents.ts"
+      ],
+      "@deepseek-ai/dsh-user-approval/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/user-approval/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-user-questions/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/user-questions/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-agent/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/agent/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-agent/brand": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/agent/src/brand.ts"
+      ],
+      "@deepseek-ai/dsh-agent/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/agent/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-scope/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/scope/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-agent-loop/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/agent-loop/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-*/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/prompt/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/shell/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/subprocess/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/e2b/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/code-runtime/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/fs/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/skill/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/compaction/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/context/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/goal/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/feedback/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/schedule/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/guard/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/plan/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/preset/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/subagent/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/jobs/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workflow/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/web/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/attachment/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/spill/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/todo/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/bundle/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sandbox/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/hooks/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session-query/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/settings/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/credentials/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/acp/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/storage/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workspace/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sdk/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/boot/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/examples/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/util/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/mcp/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/identity/*/src/invariant.ts",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/test-support/*/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-host-*/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/*/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-client-*/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/*/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-headless/startup": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/bundle/headless/src/startup.ts"
+      ],
+      "@deepseek-ai/dsh-web-app/startup": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/bundle/web-app/src/startup.ts"
+      ],
+      "@deepseek-ai/dsh-client-*/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/*/src/client"
+      ],
+      "@deepseek-ai/dsh-host-apiproxy": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/apiproxy/src"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker/src"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker/src/*"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-browse": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-browse/src"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-browse/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-browse/src/*"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-native": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-native/src"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-native/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-native/src/*"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-auto": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-auto/src"
+      ],
+      "@deepseek-ai/dsh-host-directory-picker-auto/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/directory-picker-auto/src/*"
+      ],
+      "@deepseek-ai/dsh-host-apiproxy/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/apiproxy/src/fetch/client.ts"
+      ],
+      "@deepseek-ai/dsh-host-apiproxy/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/apiproxy/src/*"
+      ],
+      "@deepseek-ai/dsh-host-webserver": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/webserver/src"
+      ],
+      "@deepseek-ai/dsh-host-frontend-static": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/frontend-static/src"
+      ],
+      "@deepseek-ai/dsh-host-plugin-inventory": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/plugin-inventory/src"
+      ],
+      "@deepseek-ai/dsh-host-plugin-inventory/types": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/plugin-inventory/src/types.ts"
+      ],
+      "@deepseek-ai/dsh-client-ui-slots": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-slots/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-attachment": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-attachment/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-primitives": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-primitives/src"
+      ],
+      "@deepseek-ai/dsh-client-schema-form": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/schema-form/src"
+      ],
+      "@deepseek-ai/dsh-client-schema-form/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/schema-form/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-client-web-react": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/web-react/src"
+      ],
+      "@deepseek-ai/dsh-client-connection": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/connection/src"
+      ],
+      "@deepseek-ai/dsh-api-remotes": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/remotes/src"
+      ],
+      "@deepseek-ai/dsh-api-remotes/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/api/remotes/src/client/index.ts"
+      ],
+      "@deepseek-ai/dsh-client-hmr": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/hmr/src"
+      ],
+      "@deepseek-ai/dsh-client-modules": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/modules/src"
+      ],
+      "@deepseek-ai/dsh-client-runtime": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/runtime/src"
+      ],
+      "@deepseek-ai/dsh-client-runtime/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/runtime/src/client"
+      ],
+      "@deepseek-ai/dsh-cordis-client-runner": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/cordis-client-runner/src"
+      ],
+      "@deepseek-ai/dsh-cordis-client-runner/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/cordis-client-runner/src/client"
+      ],
+      "@deepseek-ai/dsh-cordis-client-runner/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/cordis-client-runner/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-client-ui-cordis": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/ui-cordis/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-cordis/client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/ui-cordis/src/client"
+      ],
+      "@deepseek-ai/dsh-client-ui-cordis/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/ui-cordis/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-client-test-runtime": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/test-support/client-runtime/src"
+      ],
+      "@deepseek-ai/dsh-client-test-runtime/invariant": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/test-support/client-runtime/src/invariant.ts"
+      ],
+      "@deepseek-ai/dsh-client-ui-layout": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-layout/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-sidebar": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-sidebar/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-conversation": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-conversation/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-tool": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-tool/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-deliverables": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-deliverables/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-workflow-run": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-workflow-run/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-input-trigger": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-input-trigger/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-commands": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-commands/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-model-selection": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-model-selection/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-goal": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-goal/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-message-feedback": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-message-feedback/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-agent-preset": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-agent-preset/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-permission-presets": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-permission-presets/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-skill": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-skill/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-subagent": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-subagent/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-settings-plugins": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-settings-plugins/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-jobs": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-jobs/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-plan": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-plan/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-user-questions": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-user-questions/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-trajectory": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-trajectory/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-workspace": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-workspace/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-theme": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-theme/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-settings": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-settings/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-settings-general": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-settings-general/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-settings-models": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-settings-models/src"
+      ],
+      "@deepseek-ai/dsh-client-ui-settings-plugin-inventory": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/ui-settings-plugin-inventory/src"
+      ],
+      "@deepseek-ai/dsh-client-locale": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/locale/src"
+      ],
+      "@deepseek-ai/dsh-client-web": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/web/src"
+      ],
+      "@deepseek-ai/dsh-sdk-client": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sdk/client/src"
+      ],
+      "@deepseek-ai/dsh-sdk-protocol": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sdk/protocol/src"
+      ],
+      "@deepseek-ai/dsh-sdk-jsonrpc-server": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sdk/server/src"
+      ],
+      "@deepseek-ai/dsh-*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/core/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/prompt/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/llm/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/shell/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/terminal/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/subprocess/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/e2b/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/code-runtime/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/fs/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/lsp/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/skill/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/compaction/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/context/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/goal/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/feedback/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/schedule/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/guard/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/plan/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/preset/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/subagent/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/jobs/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workflow/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/web/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/attachment/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/spill/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/todo/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/bundle/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/extensions/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sandbox/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/hooks/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/session-query/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/settings/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/credentials/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/acp/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/storage/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/workspace/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/sdk/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/interaction/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/boot/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/examples/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/util/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/mcp/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/identity/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/test-support/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/host/*/src",
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/packages/client/*/src"
+      ],
+      "zod": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/node_modules/.pnpm/zod@4.4.3/node_modules/zod"
+      ],
+      "zod/*": [
+        "/home/guntur-dwiyatmoko/workspaces/deepseek-harness/node_modules/.pnpm/zod@4.4.3/node_modules/zod/*"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../deepseek-harness/packages/**/src",
+    "../deepseek-harness/vendor/**/src"
+  ],
+  "exclude": [
+    "../deepseek-harness/packages/memory"
+  ]
+}
